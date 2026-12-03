@@ -127,7 +127,7 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
+            result.ignore_tags,
             http_client
         )
         logging.info("<<< copy_glossary")
@@ -145,7 +145,7 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
+            result.ignore_tags,
             http_client
         )
         logging.info("<<< copy_dictionary")
@@ -163,7 +163,7 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
+            result.ignore_tags,
             http_client
         )
         logging.info("<<< copy_dataprocessings")
@@ -181,7 +181,7 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
+            result.ignore_tags,
             http_client
         )
         logging.info("<<< copy_usages")
@@ -212,8 +212,8 @@ def run(args):
             result.token,
             result.workspace,
             result.version,
-            http_client,
-            result.bulktree_mode
+            result.bulktree_mode,
+            http_client
         )
         logging.info("<<< export_glossary")
         return 0
@@ -226,8 +226,8 @@ def run(args):
             result.token,
             result.workspace,
             result.version,
-            http_client,
-            result.bulktree_mode
+            result.bulktree_mode,
+            http_client
         )
         logging.info("<<< export_dictionary")
         return 0
@@ -240,8 +240,8 @@ def run(args):
             result.token,
             result.workspace,
             result.version,
-            http_client,
-            result.bulktree_mode
+            result.bulktree_mode,
+            http_client
         )
         logging.info("<<< export_dataprocessings")
         return 0
@@ -254,8 +254,8 @@ def run(args):
             result.token,
             result.workspace,
             result.version,
-            http_client,
-            result.bulktree_mode
+            result.bulktree_mode,
+            http_client
         )
         logging.info("<<< export_usages")
         return 0

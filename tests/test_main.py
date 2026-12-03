@@ -114,4 +114,4 @@ def test_run_with_valid_export_module_args_and_bulktree(mocker):
         'workspace_source_name',
         'version_source_name',
     )
-    assert export_module_mock.call_args.args[6] is True
+    assert export_module_mock.call_args.args[5] is True

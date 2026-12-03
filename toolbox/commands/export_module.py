@@ -14,8 +14,8 @@ def export_module(module: str,
                   token: str,
                   workspace_name: str,
                   version_name: Optional[str],
-                  http_client: HttpClient,
-                  bulktree_mode: bool = False) -> int:
+                  bulktree_mode: bool = False,
+                  http_client: HttpClient = None) -> int:
     # Source workspace
     workspace = config_workspace(
         mode="source",
