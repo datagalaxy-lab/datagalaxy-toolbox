@@ -60,7 +60,6 @@ def test_copy_objects_when_no_object_on_target(mocker):
         version_source_name=None,
         workspace_target_name='workspace_target',
         version_target_name=None,
-        tag_value=None,
         http_client=http_client
     )
 
@@ -69,3 +68,12 @@ def test_copy_objects_when_no_object_on_target(mocker):
     assert result == 0
     assert objects_on_source_workspace_mock.call_count == 1
     assert bulk_upsert_objects_on_target_workspace_mock.call_count == 1
+
+
+def test_remove_tags_recursively():
+    from toolbox.api.datagalaxy_api import remove_tags
+    node = {'name': 'a', 'tags': ['x'], 'children': [{'name': 'b', 'tags': ['y'], 'children': [{'name': 'c', 'tags': ['z']}]}]}
+    remove_tags(node)
+    assert 'tags' not in node
+    assert 'tags' not in node['children'][0]
+    assert 'tags' not in node['children'][0]['children'][0]

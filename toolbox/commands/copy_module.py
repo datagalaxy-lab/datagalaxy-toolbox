@@ -16,8 +16,8 @@ def copy_module(module: str,
                 version_source_name: Optional[str],
                 workspace_target_name: str,
                 version_target_name: Optional[str],
-                tag_value: Optional[str],
-                http_client: HttpClient) -> int:
+                http_client: HttpClient,
+                ignore_tags: bool = False) -> int:
     # Tokens
     if token_target is None:
         token_target = token_source
@@ -156,7 +156,8 @@ def copy_module(module: str,
                 # create new source to fetch its id
                 new_source_id = target_module_api.create_source(
                     workspace_name=workspace_target_name,
-                    source=source
+                    source=source,
+                    ignore_tags=ignore_tags
                 )
 
                 # Create batches
@@ -171,7 +172,7 @@ def copy_module(module: str,
                     target_module_api.bulk_upsert_tree(
                         workspace_name=workspace_target_name,
                         bulktree=bulktree,
-                        tag_value=tag_value
+                        ignore_tags=ignore_tags
                     )
 
                 # create PKs and FKs if they exist
@@ -206,7 +207,7 @@ def copy_module(module: str,
             target_module_api.bulk_upsert_tree(
                 workspace_name=workspace_target_name,
                 bulktree=bulktree,
-                tag_value=tag_value
+                ignore_tags=ignore_tags
             )
 
     return 0
@@ -284,9 +285,9 @@ def copy_glossary_parse(subparsers):
         type=str,
         help='version target name')
     copy_glossary_parse.add_argument(
-        '--tag-value',
-        type=str,
-        help='select tag value to filter objects')
+        '--ignore-tags',
+        action='store_true',
+        help='remove the tags property from each object before sending it to the target workspace')
 
 
 def copy_dictionary_parse(subparsers):
@@ -329,9 +330,9 @@ def copy_dictionary_parse(subparsers):
         type=str,
         help='version target name')
     copy_dictionary_parse.add_argument(
-        '--tag-value',
-        type=str,
-        help='select tag value to filter objects')
+        '--ignore-tags',
+        action='store_true',
+        help='remove the tags property from each object before sending it to the target workspace')
 
 
 def copy_dataprocessings_parse(subparsers):
@@ -374,9 +375,9 @@ def copy_dataprocessings_parse(subparsers):
         type=str,
         help='version target name')
     copy_dataprocessings_parse.add_argument(
-        '--tag-value',
-        type=str,
-        help='select tag value to filter objects')
+        '--ignore-tags',
+        action='store_true',
+        help='remove the tags property from each object before sending it to the target workspace')
 
 
 def copy_usages_parse(subparsers):
@@ -419,6 +420,6 @@ def copy_usages_parse(subparsers):
         type=str,
         help='version target name')
     copy_usages_parse.add_argument(
-        '--tag-value',
-        type=str,
-        help='select tag value to filter objects')
+        '--ignore-tags',
+        action='store_true',
+        help='remove the tags property from each object before sending it to the target workspace')

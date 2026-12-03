@@ -93,8 +93,7 @@ def map_glossary_dictionary(
         link_api.bulk_upsert_tree(
             workspace_name=workspace_name,
             bulktree=links[start:start + 5000],
-            links_by_id=True,
-            tag_value=None
+            links_by_id=True
         )
     return 0
 
