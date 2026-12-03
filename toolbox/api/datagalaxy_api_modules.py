@@ -1,5 +1,5 @@
 import logging
-from toolbox.api.datagalaxy_api import prune_tree
+from toolbox.api.datagalaxy_api import remove_tags
 from .http_client import HttpClient
 from typing import Optional
 
@@ -152,7 +152,9 @@ class DataGalaxyApiModules:
         return 0
 
     # This is a specific request for Dictionary
-    def create_source(self, workspace_name: str, source: dict) -> str:
+    def create_source(self, workspace_name: str, source: dict, ignore_tags: bool = False) -> str:
+        if ignore_tags:
+            source = {k: v for k, v in source.items() if k != 'tags'}
         version_id = self.workspace['versionId']
         headers = {'Authorization': f"Bearer {self.token}"}
         response = self.http_client.post(f"{self.url}/{self.route}/{version_id}", json=source, headers=headers)
@@ -166,9 +168,11 @@ class DataGalaxyApiModules:
 
         return source_id
 
-    def bulk_upsert_tree(self, workspace_name: str, bulktree: dict, links_by_id: bool = False, tag_value: Optional[str] = None) -> int:
-        if tag_value is not None:
-            bulktree = prune_tree(bulktree, tag_value)
+    def bulk_upsert_tree(self, workspace_name: str, bulktree: dict, links_by_id: bool = False, ignore_tags: bool = False) -> int:
+        if ignore_tags:
+            trees = bulktree if isinstance(bulktree, list) else [bulktree]
+            for tree in trees:
+                remove_tags(tree)
 
         version_id = self.workspace['versionId']
         headers = {'Authorization': f"Bearer {self.token}"}

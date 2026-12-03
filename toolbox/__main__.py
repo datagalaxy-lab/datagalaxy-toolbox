@@ -127,8 +127,8 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
-            http_client
+            http_client,
+            result.ignore_tags
         )
         logging.info("<<< copy_glossary")
         return 0
@@ -145,8 +145,8 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
-            http_client
+            http_client,
+            result.ignore_tags
         )
         logging.info("<<< copy_dictionary")
         return 0
@@ -163,8 +163,8 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
-            http_client
+            http_client,
+            result.ignore_tags
         )
         logging.info("<<< copy_dataprocessings")
         return 0
@@ -181,8 +181,8 @@ def run(args):
             result.version_source,
             result.workspace_target,
             result.version_target,
-            result.tag_value,
-            http_client
+            http_client,
+            result.ignore_tags
         )
         logging.info("<<< copy_usages")
         return 0
