@@ -15,6 +15,7 @@ def export_module(module: str,
                   workspace_name: str,
                   version_name: Optional[str],
                   bulktree_mode: bool = False,
+                  plain_text: bool = False,
                   http_client: HttpClient = None) -> int:
     # Source workspace
     workspace = config_workspace(
@@ -34,6 +35,7 @@ def export_module(module: str,
         token=token,
         workspace=workspace,
         module=module,
+        formatted_text_as_html=not plain_text,
         http_client=http_client
     )
 
@@ -266,6 +268,10 @@ def export_glossary_parse(subparsers):
         '--bulktree_mode',
         action='store_true',
         help='export objects as a bulktree')
+    export_glossary_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
 
 
 def export_dictionary_parse(subparsers):
@@ -294,6 +300,10 @@ def export_dictionary_parse(subparsers):
         '--bulktree_mode',
         action='store_true',
         help='export objects as a bulktree')
+    export_dictionary_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
 
 
 def export_dataprocessings_parse(subparsers):
@@ -322,6 +332,10 @@ def export_dataprocessings_parse(subparsers):
         '--bulktree_mode',
         action='store_true',
         help='export objects as a bulktree')
+    export_dataprocessings_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
 
 
 def export_usages_parse(subparsers):
@@ -350,3 +364,7 @@ def export_usages_parse(subparsers):
         '--bulktree_mode',
         action='store_true',
         help='export objects as a bulktree')
+    export_usages_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')

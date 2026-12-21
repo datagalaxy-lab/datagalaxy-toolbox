@@ -66,6 +66,7 @@ If you want to use the DataGalaxy Toolbox on MacOS or Unix, you need to build a 
 - `--version-target` - The name of the version of the target workspace
 - `--ignore-tags` - Remove the `tags` property from each object before sending it to the target workspace
 - `--bulktree` - Export module objects as a bulktree
+- `--plain-text` - Fetch formatted text fields (e.g. descriptions) as plain text instead of HTML (copy and export of modules only, not links). Default: HTML
 
 
 
@@ -117,7 +118,7 @@ datagalaxy-toolbox.exe copy-screens [-h] --url-source URL_SOURCE [--url-target U
 #### copy-glossary
 
 ```
-datagalaxy-toolbox.exe copy-glossary [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags]
+datagalaxy-toolbox.exe copy-glossary [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags] [--plain-text]
 ```
  `--url-target` and `--token-target` are optional if the copy is made on the same clientspace.
 
@@ -127,7 +128,7 @@ datagalaxy-toolbox.exe copy-glossary [-h] --url-source URL_SOURCE --token-source
 #### copy-dictionary
 
 ```
-datagalaxy-toolbox.exe copy-dictionary [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags]
+datagalaxy-toolbox.exe copy-dictionary [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags] [--plain-text]
 ```
  `--url-target` and `--token-target` are optional if the copy is made on the same clientspace.
 
@@ -137,7 +138,7 @@ datagalaxy-toolbox.exe copy-dictionary [-h] --url-source URL_SOURCE --token-sour
 #### copy-dataprocessings
 
 ```
-datagalaxy-toolbox.exe copy-dataprocessings [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags]
+datagalaxy-toolbox.exe copy-dataprocessings [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags] [--plain-text]
 ```
  `--url-target` and `--token-target` are optional if the copy is made on the same clientspace.
 
@@ -147,7 +148,7 @@ datagalaxy-toolbox.exe copy-dataprocessings [-h] --url-source URL_SOURCE --token
 #### copy-usages
 
 ```
-datagalaxy-toolbox.exe copy-usages [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags]
+datagalaxy-toolbox.exe copy-usages [-h] --url-source URL_SOURCE --token-source TOKEN_SOURCE [--url-target URL_TARGET] [--token-target TOKEN_TARGET] --workspace-source WORKSPACE_SOURCE --workspace-target WORKSPACE_TARGET [--workspace-target WORKSPACE_TARGET] [--version-source VERSION_SOURCE] [--version-target VERSION_TARGET] [--ignore-tags] [--plain-text]
 ```
  `--url-target` and `--token-target` are optional if the copy is made on the same clientspace.
 
@@ -157,7 +158,7 @@ datagalaxy-toolbox.exe copy-usages [-h] --url-source URL_SOURCE --token-source T
 #### export-glossary
 
 ```
-datagalaxy-toolbox.exe export-glossary [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode]
+datagalaxy-toolbox.exe export-glossary [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode] [--plain-text]
 ```
  `--version` is only for a versioned workspace.
 
@@ -166,7 +167,7 @@ datagalaxy-toolbox.exe export-glossary [-h] --url URL --token TOKEN --workspace 
 #### export-dictionary
 
 ```
-datagalaxy-toolbox.exe export-dictionary [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode]
+datagalaxy-toolbox.exe export-dictionary [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode] [--plain-text]
 ```
  `--version` is only for a versioned workspace.
 
@@ -175,7 +176,7 @@ datagalaxy-toolbox.exe export-dictionary [-h] --url URL --token TOKEN --workspac
 #### export-dataprocessings
 
 ```
-datagalaxy-toolbox.exe export-dataprocessings [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode]
+datagalaxy-toolbox.exe export-dataprocessings [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode] [--plain-text]
 ```
  `--version` is only for a versioned workspace.
 
@@ -184,7 +185,7 @@ datagalaxy-toolbox.exe export-dataprocessings [-h] --url URL --token TOKEN --wor
 #### export-usages
 
 ```
-datagalaxy-toolbox.exe export-usages [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode]
+datagalaxy-toolbox.exe export-usages [-h] --url URL --token TOKEN --workspace WORKSPACE [--version VERSION] [--bulktree_mode] [--plain-text]
 ```
  `--version` is only for a versioned workspace.
 

@@ -5,7 +5,8 @@ from typing import Optional
 
 
 class DataGalaxyApiModules:
-    def __init__(self, url: str, token: str, workspace: dict, module: str, http_client: HttpClient):
+    def __init__(self, url: str, token: str, workspace: dict, module: str,
+                 formatted_text_as_html: Optional[bool] = None, http_client: HttpClient = None):
         if module not in ["Glossary", "Dictionary", "DataProcessing", "Uses", "Links"]:
             raise Exception('The specified module does not exist.')
         self.module = module
@@ -24,6 +25,12 @@ class DataGalaxyApiModules:
         self.token = token
         self.workspace = workspace
         self.http_client = http_client
+        # When set, sends the formattedTextAsHtml param on GET object routes (None = not sent)
+        self.formatted_text_as_html = formatted_text_as_html
+
+    def _add_formatted_text_param(self, params: dict):
+        if self.formatted_text_as_html is not None:
+            params['formattedTextAsHtml'] = 'true' if self.formatted_text_as_html else 'false'
 
     def list_objects(self, workspace_name: str, object_name: Optional[str] = None, include_links=False) -> list:
         version_id = self.workspace['versionId']
@@ -34,6 +41,7 @@ class DataGalaxyApiModules:
             params['includeLinks'] = 'true'
         else:
             params['includeAttributes'] = 'true'
+        self._add_formatted_text_param(params)
         headers = {'Authorization': f"Bearer {self.token}"}
         response = self.http_client.get(f"{self.url}/{self.route}", params=params, headers=headers)
         code = response.status_code
@@ -64,6 +72,7 @@ class DataGalaxyApiModules:
 
         version_id = self.workspace['versionId']
         params = {'versionId': version_id, 'parentId': parent_id, 'includeAttributes': 'true'}
+        self._add_formatted_text_param(params)
         headers = {'Authorization': f"Bearer {self.token}"}
         response = self.http_client.get(f"{self.url}/dataProcessingItem", params=params, headers=headers)
         code = response.status_code
@@ -94,6 +103,7 @@ class DataGalaxyApiModules:
             params['includeLinks'] = 'true'
         else:
             params['includeAttributes'] = 'true'
+        self._add_formatted_text_param(params)
         headers = {'Authorization': f"Bearer {self.token}"}
         response = self.http_client.get(f"{self.url}/{object_type}", params=params, headers=headers)
         code = response.status_code

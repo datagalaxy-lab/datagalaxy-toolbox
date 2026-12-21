@@ -128,6 +128,7 @@ def run(args):
             result.workspace_target,
             result.version_target,
             result.ignore_tags,
+            result.plain_text,
             http_client
         )
         logging.info("<<< copy_glossary")
@@ -146,6 +147,7 @@ def run(args):
             result.workspace_target,
             result.version_target,
             result.ignore_tags,
+            result.plain_text,
             http_client
         )
         logging.info("<<< copy_dictionary")
@@ -164,6 +166,7 @@ def run(args):
             result.workspace_target,
             result.version_target,
             result.ignore_tags,
+            result.plain_text,
             http_client
         )
         logging.info("<<< copy_dataprocessings")
@@ -182,6 +185,7 @@ def run(args):
             result.workspace_target,
             result.version_target,
             result.ignore_tags,
+            result.plain_text,
             http_client
         )
         logging.info("<<< copy_usages")
@@ -213,6 +217,7 @@ def run(args):
             result.workspace,
             result.version,
             result.bulktree_mode,
+            result.plain_text,
             http_client
         )
         logging.info("<<< export_glossary")
@@ -227,6 +232,7 @@ def run(args):
             result.workspace,
             result.version,
             result.bulktree_mode,
+            result.plain_text,
             http_client
         )
         logging.info("<<< export_dictionary")
@@ -241,6 +247,7 @@ def run(args):
             result.workspace,
             result.version,
             result.bulktree_mode,
+            result.plain_text,
             http_client
         )
         logging.info("<<< export_dataprocessings")
@@ -255,6 +262,7 @@ def run(args):
             result.workspace,
             result.version,
             result.bulktree_mode,
+            result.plain_text,
             http_client
         )
         logging.info("<<< export_usages")
