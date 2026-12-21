@@ -42,6 +42,16 @@ def remove_technology_code(node):
             remove_technology_code(child)
 
 
+def remove_tags(node):
+    """Recursively remove the "tags" property from a bulktree node and its children."""
+    if 'tags' in node:
+        del node['tags']
+
+    if 'children' in node:
+        for child in node['children']:
+            remove_tags(child)
+
+
 def build_bulktree(objects):
     root = []  # Root level for all unique trees
 
@@ -117,19 +127,3 @@ def create_batches(input_arrays, max_size=5000):
         batches.append(current_batch)
 
     return batches
-
-
-def prune_tree(tree, target_tag):
-    # Function to recursively prune the tree
-    def recursive_prune(node):
-        if 'children' in node:
-            # Recursively prune children
-            node['children'] = [child for child in node['children'] if recursive_prune(child)]
-            # Keep this node if it has the target tag or any of its children have the tag
-            return 'tags' in node and target_tag in node['tags'] or any(recursive_prune(child) for child in node['children'])
-        # Keep leaf nodes only if they have the target tag
-        return 'tags' in node and target_tag in node['tags']
-
-    # Prune the tree recursively
-    pruned_tree = [node for node in tree if recursive_prune(node)]
-    return pruned_tree
