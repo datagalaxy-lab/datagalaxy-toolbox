@@ -17,6 +17,7 @@ def copy_module(module: str,
                 workspace_target_name: str,
                 version_target_name: Optional[str],
                 ignore_tags: bool = False,
+                plain_text: bool = False,
                 http_client: HttpClient = None) -> int:
     # Tokens
     if token_target is None:
@@ -56,6 +57,7 @@ def copy_module(module: str,
         token=token_source,
         workspace=source_workspace,
         module=module,
+        formatted_text_as_html=not plain_text,
         http_client=http_client
     )
 
@@ -288,6 +290,10 @@ def copy_glossary_parse(subparsers):
         '--ignore-tags',
         action='store_true',
         help='remove the tags property from each object before sending it to the target workspace')
+    copy_glossary_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
 
 
 def copy_dictionary_parse(subparsers):
@@ -333,6 +339,10 @@ def copy_dictionary_parse(subparsers):
         '--ignore-tags',
         action='store_true',
         help='remove the tags property from each object before sending it to the target workspace')
+    copy_dictionary_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
 
 
 def copy_dataprocessings_parse(subparsers):
@@ -378,6 +388,10 @@ def copy_dataprocessings_parse(subparsers):
         '--ignore-tags',
         action='store_true',
         help='remove the tags property from each object before sending it to the target workspace')
+    copy_dataprocessings_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
 
 
 def copy_usages_parse(subparsers):
@@ -423,3 +437,7 @@ def copy_usages_parse(subparsers):
         '--ignore-tags',
         action='store_true',
         help='remove the tags property from each object before sending it to the target workspace')
+    copy_usages_parse.add_argument(
+        '--plain-text',
+        action='store_true',
+        help='fetch formatted text fields as plain text instead of HTML')
